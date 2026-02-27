@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0a0f;
+  --foreground: #e4e4eb;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.pulse-dot {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+.pipeline-connector {
+  background: linear-gradient(to bottom, #7c3aed, #4f46e5);
+}
+
+@keyframes progress-bar {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+.progress-fill {
+  animation: progress-bar 2s ease-in-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fade-in 0.3s ease-out forwards;
+}
+
+/* Markdown prose styling */
+.prose-legal h2 { @apply text-zinc-200 font-semibold text-sm mb-2 mt-4 first:mt-0; }
+.prose-legal h3 { @apply text-zinc-300 font-medium text-xs mb-1.5 mt-3; }
+.prose-legal p { @apply text-zinc-300 text-sm leading-relaxed mb-2; }
+.prose-legal ul { @apply space-y-1 mb-2; }
+.prose-legal li { @apply text-zinc-300 text-sm flex items-start gap-1.5; }
+.prose-legal strong { @apply text-zinc-200 font-medium; }
